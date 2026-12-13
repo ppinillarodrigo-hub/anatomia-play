@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anatomía Play! · Huesos y Músculos de 6º de Primaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-btn" id="btn-brand-home" aria-label="Volver al menú principal">
+        <span class="brand-logo" aria-hidden="true">🦴</span>
+        <span class="brand-text">
+          <span class="brand-name">Anatomía Play!</span>
+          <span class="brand-sub">6º de Primaria</span>
+        </span>
+      </button>
+
+      <div class="topbar-stats" id="topbar-stats"></div>
+
+      <div class="topbar-actions">
+        <button type="button" class="top-action-btn" id="btn-open-progress" title="Ver logros y progreso">
+          🏆 <span class="hide-xs">Logros</span>
+        </button>
+        <button type="button" class="top-action-btn" id="btn-toggle-sound" aria-label="Activar o desactivar sonido" title="Sonido">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-root"></main>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <div class="modal-backdrop is-hidden" id="progress-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">🏆 Tu Progreso y Logros</h2>
+        <button type="button" class="modal-close-btn" id="btn-close-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab is-active" data-tab="achievements">🏅 Medallas</button>
+        <button type="button" class="modal-tab" data-tab="collection">⭐ Colección (33)</button>
+        <button type="button" class="modal-tab" data-tab="profile">⚙️ Perfil</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts modulares clásicos: funciona con doble clic (file://) y en servidor local -->
+  <script src="js/data.js"></script>
+  <script src="js/svgData.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/bodyViewer.js"></script>
+  <script src="js/modes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
