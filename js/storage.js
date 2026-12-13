@@ -15,6 +15,7 @@ window.AnatomiaApp = window.AnatomiaApp || {};
       gamesPlayed: 0,
       bestStreak: 0,
       timeAttackBest: 0,
+      bestExamGrade: 0,
       soundEnabled: true,
       exploredIds: [],
       achievements: [],
@@ -192,6 +193,23 @@ window.AnatomiaApp = window.AnatomiaApp || {};
     }
     if (opts.mode === 'match' && opts.mistakes === 0) {
       unlockAchievement('match_perfect', newlyUnlocked);
+    }
+    if (opts.mode === 'doctor' && opts.mistakes === 0) {
+      unlockAchievement('doctor_perfect', newlyUnlocked);
+    }
+    if (opts.mode === 'classifier' && opts.mistakes === 0) {
+      unlockAchievement('classifier_perfect', newlyUnlocked);
+    }
+    if (opts.mode === 'theory' && opts.score >= 8) {
+      unlockAchievement('theory_ace', newlyUnlocked);
+    }
+    if (opts.mode === 'mockexam' && typeof opts.grade === 'number') {
+      if (opts.grade > (state.bestExamGrade || 0)) {
+        state.bestExamGrade = Number(opts.grade.toFixed(1));
+      }
+      if (opts.grade >= 9) {
+        unlockAchievement('exam_sobresaliente', newlyUnlocked);
+      }
     }
 
     checkCollectionAchievements(newlyUnlocked);

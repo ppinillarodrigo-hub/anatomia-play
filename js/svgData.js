@@ -562,18 +562,27 @@ window.AnatomiaApp = window.AnatomiaApp || {};
       '</g>';
     parts.push(wrapPart('antebrazo', mirrorPair(forearmFrontLeft)));
 
-    // 9. Cuádriceps (muslo delantero - 4 cabezas combinadas)
+    // 9. Cuádriceps (muslo delantero - zona externa y central)
     var quadsLeft =
       '<g class="muscle-piece muscle-main">' +
         // Vasto externo
         '<path d="M 150 370 C 139 396, 141 446, 151 498 C 155 504, 161 502, 162 492 C 159 448, 158 404, 162 372 Z"/>' +
         // Recto femoral (central)
         '<path d="M 164 368 C 156 404, 157 458, 166 504 C 175 458, 179 406, 176 369 Z"/>' +
-        // Vasto interno (lágrima interior)
-        '<path d="M 178 374 C 179 418, 176 468, 173 502 C 181 504, 189 494, 193 472 C 199 438, 200 404, 195 384 Z"/>' +
-        '<path d="M 167 380 L 166 494 M 154 394 L 156 486 M 185 398 L 180 488" class="muscle-fiber"/>' +
+        // Vasto interno inferior
+        '<path d="M 178 424 C 178 456, 176 482, 173 502 C 180 504, 187 495, 190 476 C 192 460, 188 438, 178 424 Z"/>' +
+        '<path d="M 167 380 L 166 494 M 154 394 L 156 486" class="muscle-fiber"/>' +
       '</g>';
     parts.push(wrapPart('cuadriceps', mirrorPair(quadsLeft)));
+
+    // 9b. Aductor (cara interna del muslo - diagrama pág. 41)
+    var adductorLeft =
+      '<g class="muscle-piece muscle-deep">' +
+        '<path d="M 179 374 C 180 394, 181 416, 189 456 C 193 458, 197 446, 200 426 C 204 402, 204 388, 196 382 Z"/>' +
+        '<path d="M 186 386 L 192 444" class="muscle-fiber"/>' +
+        '<path class="hit-area" d="M 192 380 L 191 456" fill="none" stroke-width="22"/>' +
+      '</g>';
+    parts.push(wrapPart('aductor', mirrorPair(adductorLeft)));
 
     // 10. Tibial anterior (delante y fuera de la espinilla)
     var tibialLeft =
@@ -601,13 +610,11 @@ window.AnatomiaApp = window.AnatomiaApp || {};
   function buildMusclesBack() {
     var parts = [];
 
-    // Detalles base traseros (pelo/cabeza trasera, fascia lumbar y tendón de Aquiles)
+    // Detalles base traseros (pelo/cabeza trasera y tendón de Aquiles)
     var baseDetailsBack =
       '<g class="anatomy-decor" pointer-events="none">' +
         // Contorno sutil de la nuca/cabeza
         '<path d="M 176 74 C 175 45, 188 30, 210 30 C 232 30, 245 45, 244 74 C 243 92, 234 108, 224 114 L 196 114 C 186 108, 177 92, 176 74 Z" fill="#f3c5b2" stroke="#dfb09c" stroke-width="1.5"/>' +
-        // Fascia toracolumbar (rombo tendinoso zona baja de espalda)
-        '<path d="M 210 264 L 228 310 L 210 338 L 192 310 Z" fill="url(#tendonGrad)" stroke="#d9c0b0" stroke-width="1.2"/>' +
         // Tendón de Aquiles + tendón codo
         mirrorPair(
           '<path d="M 157 606 L 171 606 L 169 672 C 166 675, 162 675, 159 672 Z" fill="url(#tendonGrad)" stroke="#d9c0b0" stroke-width="1.2"/>' +
@@ -637,10 +644,20 @@ window.AnatomiaApp = window.AnatomiaApp || {};
     // 3. Dorsales / Dorsal ancho (espalda media en forma de alas)
     var latsLeft =
       '<g class="muscle-piece muscle-main">' +
-        '<path d="M 150 186 C 143 206, 144 242, 151 286 C 156 306, 166 320, 186 322 L 194 310 L 207 254 C 186 232, 168 206, 150 186 Z"/>' +
-        '<path d="M 152 216 Q 172 246 196 270 M 153 246 Q 170 274 192 294 M 156 276 Q 170 296 187 310" class="muscle-fiber"/>' +
+        '<path d="M 150 186 C 143 206, 144 242, 151 286 C 154 300, 160 310, 173 314 L 185 280 L 207 254 C 186 232, 168 206, 150 186 Z"/>' +
+        '<path d="M 152 216 Q 172 246 196 266 M 153 246 Q 168 268 184 282 M 156 274 Q 166 290 176 300" class="muscle-fiber"/>' +
       '</g>';
     parts.push(wrapPart('dorsales', mirrorPair(latsLeft)));
+
+    // 3b. Lumbar (zona baja de la espalda - diagrama pág. 41)
+    var lumbarMuscle =
+      '<g class="muscle-piece muscle-warm">' +
+        '<path d="M 208 262 L 186 284 L 174 322 C 186 328, 198 332, 208 334 Z"/>' +
+        '<path d="M 212 262 L 234 284 L 246 322 C 234 328, 222 332, 212 334 Z"/>' +
+        '<path d="M 196 280 L 194 324 M 224 280 L 226 324" class="muscle-fiber"/>' +
+        '<rect class="hit-area" x="172" y="264" width="76" height="72" rx="14"/>' +
+      '</g>';
+    parts.push(wrapPart('lumbar', lumbarMuscle));
 
     // 4. Tríceps (parte trasera del brazo superior)
     var tricepsLeft =
@@ -760,7 +777,8 @@ window.AnatomiaApp = window.AnatomiaApp || {};
         { id: 'masetero', y: 98 },
         { id: 'esternocleidomastoideo', y: 142 },
         { id: 'pectorales', y: 206 },
-        { id: 'abdominales', y: 294 }
+        { id: 'abdominales', y: 294 },
+        { id: 'aductor', y: 432 }
       ]
     },
     musculo_back: {
@@ -773,8 +791,9 @@ window.AnatomiaApp = window.AnatomiaApp || {};
       ],
       right: [
         { id: 'trapecio', y: 168 },
-        { id: 'dorsales', y: 262 },
-        { id: 'gluteos', y: 368 }
+        { id: 'dorsales', y: 250 },
+        { id: 'lumbar', y: 306 },
+        { id: 'gluteos', y: 374 }
       ]
     }
   };

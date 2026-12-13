@@ -198,17 +198,66 @@ window.AnatomiaApp = window.AnatomiaApp || {};
         '</div>' +
       '</section>' +
 
+      '<section class="modes-section exam-section">' +
+        '<div class="section-heading">' +
+          '<h2>📚 Especial Examen (Págs. 40–43 de tu libro)</h2>' +
+          '<span class="section-tip">Esqueleto · Musculatura · Enfermedades · Lesiones · Hábitos</span>' +
+        '</div>' +
+
+        '<div class="modes-grid modes-grid-4">' +
+          '<button type="button" class="mode-card theme-coral" data-mode="doctor">' +
+            '<div class="mode-card-top">' +
+              '<span class="mode-icon">🩺</span>' +
+              '<span class="mode-badge badge-coral">Pág. 42</span>' +
+            '</div>' +
+            '<h3>Consulta Médica</h3>' +
+            '<p>Diagnostica 8 pacientes con Parkinson, Alzheimer, Meningitis, Ictus, Tetraplejia, Fractura, Esguince y Tendinitis.</p>' +
+            '<span class="mode-cta">Abrir consulta →</span>' +
+          '</button>' +
+
+          '<button type="button" class="mode-card theme-amber" data-mode="classifier">' +
+            '<div class="mode-card-top">' +
+              '<span class="mode-icon">🗂️</span>' +
+              '<span class="mode-badge badge-amber">4 mazos</span>' +
+            '</div>' +
+            '<h3>Clasificador Express</h3>' +
+            '<p>Ordena tipos de huesos, tabla de músculos (largos, cortos, anchos, planos), enfermedades y hábitos saludables.</p>' +
+            '<span class="mode-cta">Clasificar tarjetas →</span>' +
+          '</button>' +
+
+          '<button type="button" class="mode-card theme-sky" data-mode="theory">' +
+            '<div class="mode-card-top">' +
+              '<span class="mode-icon">⚡</span>' +
+              '<span class="mode-badge badge-sky">V/F y Huecos</span>' +
+            '</div>' +
+            '<h3>Teoría Express</h3>' +
+            '<p>Repasa todo lo subrayado: 206 huesos, +600 músculos, articulaciones, cartílagos, tendones y empatía.</p>' +
+            '<span class="mode-cta">Repasar teoría →</span>' +
+          '</button>' +
+
+          '<button type="button" class="mode-card theme-purple" data-mode="mockexam">' +
+            '<div class="mode-card-top">' +
+              '<span class="mode-icon">🎓</span>' +
+              '<span class="mode-badge badge-purple">' + (st.bestExamGrade ? ('Mejor: ' + String(st.bestExamGrade).replace('.', ',') + '/10') : 'Nota /10') + '</span>' +
+            '</div>' +
+            '<h3>Simulacro de Examen</h3>' +
+            '<p>Examen completo de 12 preguntas con nota sobre 10 + tarjetas de las preguntas de desarrollo del libro (Ej. 1–7).</p>' +
+            '<span class="mode-cta">¡A por el 10! →</span>' +
+          '</button>' +
+        '</div>' +
+      '</section>' +
+
       '<section class="modes-section">' +
         '<div class="section-heading">' +
-          '<h2>🎮 Elige cómo quieres aprender hoy</h2>' +
-          '<span class="section-tip">33 huesos y músculos · Frente y espalda</span>' +
+          '<h2>🦴 Cuerpo Humano: Huesos y Músculos (Págs. 40–41)</h2>' +
+          '<span class="section-tip">' + stats.total + ' huesos y músculos · Frente y espalda</span>' +
         '</div>' +
 
         '<div class="modes-grid">' +
           '<button type="button" class="mode-card theme-sky" data-mode="atlas">' +
             '<div class="mode-card-top">' +
               '<span class="mode-icon">🗺️</span>' +
-              '<span class="mode-badge badge-sky">' + st.exploredIds.length + '/33 vistos</span>' +
+              '<span class="mode-badge badge-sky">' + st.exploredIds.length + '/' + stats.total + ' vistos</span>' +
             '</div>' +
             '<h3>Atlas Interactivo</h3>' +
             '<p>Explora el cuerpo por delante y por detrás, escucha cómo se pronuncian y descubre trucos para memorizarlos.</p>' +
@@ -386,8 +435,8 @@ window.AnatomiaApp = window.AnatomiaApp || {};
 
       body.innerHTML =
         '<div class="modal-summary-line">Consigue 3 estrellas acertando varias veces cada hueso y músculo.</div>' +
-        renderGroup('🦴 Huesos (17)', bones) +
-        renderGroup('💪 Músculos (16)', muscles);
+        renderGroup('🦴 Huesos (' + bones.length + ')', bones) +
+        renderGroup('💪 Músculos (' + muscles.length + ')', muscles);
     } else {
       var rankInfo = App.Data.getRankForXp(st.xp);
       body.innerHTML =

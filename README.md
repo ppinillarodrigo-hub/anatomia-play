@@ -1,22 +1,24 @@
 # 🦴 Anatomía Play! (6º de Primaria)
 
-Juego educativo interactivo para aprender y repasar los **huesos y músculos del cuerpo humano** (temario de 6º de Primaria, Ciencias de la Naturaleza).
+Juego educativo interactivo diseñado para preparar el examen de **Ciencias de la Naturaleza de 6º de Primaria**: el aparato locomotor (esqueleto y musculatura), enfermedades y lesiones del sistema nervioso y aparato locomotor, y hábitos saludables.
 
-## ✨ Características
+🌐 **Juega online aquí:** https://ppinillarodrigo-hub.github.io/anatomia-play/
 
-- **33 estructuras anatómicas completas**: 17 huesos y 16 músculos clave de 6º de Primaria.
-- **4 mapas anatómicos SVG interactivos**: Esqueleto y Músculos, en **Vista Frontal** y **Vista Trasera**, con opción de **etiquetas de estudio**.
-- **6 modos de juego y repaso**:
-  1. 🗺️ **Atlas Interactivo** — Explora tocando el cuerpo, escucha cómo se pronuncia cada nombre y aprende curiosidades y trucos para el examen.
-  2. 🔎 **Detective del Cuerpo** — Encuentra cada hueso o músculo directamente sobre el dibujo (modo Normal y modo Experta).
-  3. ❓ **Quiz del Cuerpo** — Preguntas visuales y de examen con comodín 50/50, pistas y 3 vidas (o modo Relax).
-  4. ⏱️ **Contrarreloj 60s** — Modo turbo con bonificación de +3 segundos cada 3 aciertos seguidos.
-  5. 🧩 **Conecta Parejas** — Relaciona cada nombre con su función o pista.
-  6. 🎯 **Mis Difíciles** — Repaso inteligente centrado en las estructuras que más cuestan.
-- **Progreso guardado automáticamente** (`localStorage`): niveles, XP, estrellas por cada estructura y 10 medallas desbloqueables.
-- **100% web estática (HTML + CSS + JS)**: funciona sin instalación y se puede publicar directamente en **GitHub Pages**.
+## 📚 Especial Examen (Págs. 40–43)
 
-## 🚀 Cómo jugar
+1. 🩺 **Consulta Médica (Pág. 42)** — Diagnostica 8 pacientes con *Parkinson, Alzheimer, Meningitis, Ictus, Tetraplejia, Fractura, Esguince y Tendinitis*, con chuleta de repaso rápida.
+2. 🗂️ **Clasificador Express (4 mazos)** — Ordena tipos de huesos (largos, cortos, planos), la tabla de músculos (largos, cortos, anchos, planos), enfermedades/lesiones y hábitos saludables (salud física vs equilibrio emocional).
+3. ⚡ **Teoría Express (V/F y Huecos)** — Practica todo lo subrayado: 206 huesos, +600 músculos, articulaciones móviles e inmóviles, cartílagos, tendones, nervios motores y empatía.
+4. 🎓 **Simulacro de Examen + Ejercicios del Libro** — Examen completo de 12 preguntas con **nota sobre 10** y revisión de fallos + tarjetas interactivas de las preguntas de desarrollo del libro (Ejercicios 1–7).
 
-1. Abre `index.html` directamente en cualquier navegador moderno (Chrome, Edge, Firefox, Safari).
-2. O activa **GitHub Pages** en la configuración de este repositorio (`Settings → Pages → Branch: main / root`) para jugar desde cualquier ordenador, tablet o móvil.
+## 🦴 Cuerpo Humano: Huesos y Músculos (35 estructuras)
+
+- **17 huesos y 18 músculos** (incluyendo *Aductor*, *Lumbar* y *Bíceps femoral*) en **4 mapas SVG interactivos** (frente y espalda, con modo etiquetas ON/OFF y pronunciación en español).
+- **6 modos de práctica corporal**:
+  - 🗺️ **Atlas Interactivo**
+  - 🔎 **Detective del Cuerpo** (Normal y Experta)
+  - ❓ **Quiz del Cuerpo** (con comodín 50/50 y modo Relax)
+  - ⏱️ **Contrarreloj 60s**
+  - 🧩 **Conecta Parejas**
+  - 🎯 **Mis Difíciles** (repaso inteligente)
+- **Gamificación completa**: niveles, XP, 3 estrellas por estructura y 14 medallas desbloqueables guardadas automáticamente en el navegador.

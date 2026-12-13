@@ -84,6 +84,30 @@ window.AnatomiaApp = window.AnatomiaApp || {};
       title: 'Doctora Estrella',
       desc: 'Domina con 3 estrellas al menos 20 partes del cuerpo.',
       icon: '🏆'
+    },
+    {
+      id: 'doctor_perfect',
+      title: 'Doctora de Guardia',
+      desc: 'Diagnostica sin ningún fallo en Consulta Médica.',
+      icon: '🩺'
+    },
+    {
+      id: 'classifier_perfect',
+      title: 'Reina del Orden',
+      desc: 'Consigue 100% de aciertos en Clasificador Express.',
+      icon: '🗂️'
+    },
+    {
+      id: 'theory_ace',
+      title: 'Cerebro Veloz',
+      desc: 'Acierta al menos 8 preguntas en Teoría Express.',
+      icon: '⚡'
+    },
+    {
+      id: 'exam_sobresaliente',
+      title: '¡Sobresaliente!',
+      desc: 'Saca un 9 o más en el Simulacro de Examen.',
+      icon: '🎓'
     }
   ];
 
@@ -99,8 +123,8 @@ window.AnatomiaApp = window.AnatomiaApp || {};
       preferredView: 'front',
       shortClue: 'El casco óseo que protege el cerebro',
       functionText: 'Protege el cerebro como un casco natural súper resistente.',
-      curiosity: 'Aunque parece un solo hueso, ¡en realidad está formado por 22 huesos unidos como piezas de un puzle!',
-      trick: 'Cráneo y Cerebro empiezan por la letra C.',
+      curiosity: 'Es un hueso PLANO con articulaciones inmóviles (fijas). Incluye huesos como el frontal, parietal, occipital y nasal.',
+      trick: 'Cráneo (plano, fijo) protege el Cerebro — ambos empiezan por C.',
       anchor: { front: [210, 56], back: [210, 62] }
     },
     {
@@ -157,7 +181,7 @@ window.AnatomiaApp = window.AnatomiaApp || {};
     },
     {
       id: 'columna',
-      name: 'Columna vertebral',
+      name: 'Columna vertebral (Vértebras)',
       type: 'hueso',
       zone: 'tronco',
       views: ['back', 'front'],
@@ -235,7 +259,7 @@ window.AnatomiaApp = window.AnatomiaApp || {};
     },
     {
       id: 'mano_huesos',
-      name: 'Huesos de la mano',
+      name: 'Metacarpo y falanges (Mano)',
       type: 'hueso',
       zone: 'brazos',
       views: ['front', 'back'],
@@ -300,7 +324,7 @@ window.AnatomiaApp = window.AnatomiaApp || {};
     },
     {
       id: 'pie_huesos',
-      name: 'Huesos del pie',
+      name: 'Metatarso y falanges (Pie)',
       type: 'hueso',
       zone: 'piernas',
       views: ['front', 'back'],
@@ -424,11 +448,24 @@ window.AnatomiaApp = window.AnatomiaApp || {};
       zone: 'piernas',
       views: ['front'],
       preferredView: 'front',
-      shortClue: 'Gran músculo delantero del muslo para correr y saltar',
+      shortClue: 'Músculo largo delantero del muslo para correr y saltar',
       functionText: 'Estira la pierna por la rodilla y te da potencia para saltar, pedalear y chutar.',
-      curiosity: 'Se llama cuádriceps porque en realidad son 4 músculos trabajando juntos en el muslo.',
-      trick: 'CUÁ-driceps = 4 músculos potentes delante del muslo.',
-      anchor: { front: [168, 446] }
+      curiosity: 'Es un músculo LARGO (ejemplo clave del libro) formado por 4 músculos juntos en el muslo.',
+      trick: 'CUÁ-driceps = 4 músculos largos y potentes delante del muslo.',
+      anchor: { front: [165, 446] }
+    },
+    {
+      id: 'aductor',
+      name: 'Aductor',
+      type: 'musculo',
+      zone: 'piernas',
+      views: ['front'],
+      preferredView: 'front',
+      shortClue: 'Músculo de la cara interna del muslo que junta las piernas',
+      functionText: 'Acerca y junta una pierna hacia la otra y da estabilidad al caminar o hacer deporte.',
+      curiosity: 'Trabaja un montón cuando montas a caballo, chutas con el interior del pie o mantienes el equilibrio.',
+      trick: 'ADU-ctor está ADENTRO (parte interior del muslo).',
+      anchor: { front: [192, 434] }
     },
     {
       id: 'tibial',
@@ -480,7 +517,20 @@ window.AnatomiaApp = window.AnatomiaApp || {};
       functionText: 'Llevan los brazos hacia atrás y hacia abajo, fundamentales al nadar o trepar.',
       curiosity: 'El dorsal ancho es el músculo más extenso de toda la espalda, ¡parece unas alas!',
       trick: 'DOR-sales cubren el DOR-so (la espalda media).',
-      anchor: { back: [174, 260] }
+      anchor: { back: [174, 252] }
+    },
+    {
+      id: 'lumbar',
+      name: 'Lumbar',
+      type: 'musculo',
+      zone: 'tronco',
+      views: ['back'],
+      preferredView: 'back',
+      shortClue: 'Músculo de la parte baja de la espalda que sostiene la columna',
+      functionText: 'Mantiene la espalda recta, protege la parte baja de la columna y ayuda a enderezarse.',
+      curiosity: 'Por eso en el libro insisten en mantener la espalda recta y llevar bien la mochila para cuidarlo.',
+      trick: 'LUM-bar está en la parte baja de la espalda, justo encima de los glúteos.',
+      anchor: { back: [210, 304] }
     },
     {
       id: 'gluteos',
@@ -497,15 +547,15 @@ window.AnatomiaApp = window.AnatomiaApp || {};
     },
     {
       id: 'isquiotibiales',
-      name: 'Isquiotibiales',
+      name: 'Bíceps femoral (Isquiotibiales)',
       type: 'musculo',
       zone: 'piernas',
       views: ['back'],
       preferredView: 'back',
-      shortClue: 'Músculos traseros del muslo que doblan la rodilla',
-      functionText: 'Doblan la pierna hacia atrás por la rodilla y ayudan a correr a toda velocidad.',
-      curiosity: 'Forman un grupo muscular detrás del muslo (donde está el famoso bíceps femoral).',
-      trick: 'Cuádriceps delante del muslo, ISQUIOTIBIALES detrás.',
+      shortClue: 'Músculo trasero del muslo que dobla la rodilla',
+      functionText: 'Dobla la pierna hacia atrás por la rodilla y te impulsa al correr a toda velocidad.',
+      curiosity: 'En tu libro aparece como «Bíceps femoral», que es el músculo principal de los isquiotibiales.',
+      trick: 'Cuádriceps delante del muslo, BÍCEPS FEMORAL (isquiotibiales) detrás.',
       anchor: { back: [168, 456] }
     },
     {
